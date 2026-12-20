@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaviya Natarajan – Portfolio</title>
+<meta name="description" content="Portfolio of Kaviya Natarajan, MSc Computer Science student: projects, education, skills and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EBF0F2; --sheet:#F8FAFB; --ink:#12263A; --ink-soft:#3F566B;
+  --water:#BFD7DD; --contour:#2B6F78; --buoy:#C8402B; --line:#C6D3D9;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+}
+:root[data-theme="dark"]{
+  --paper:#0F1C2B; --sheet:#16273A; --ink:#E6EEF2; --ink-soft:#A9BBC8;
+  --water:#1F3A4D; --contour:#6FC0C8; --buoy:#FF7A5F; --line:#2A4156;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.125rem;line-height:1.65}
+a{color:var(--contour);text-underline-offset:.2em}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--buoy);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:100}
+.skip:focus{left:0}
+
+.bar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:.85rem clamp(1rem,4vw,3rem);background:color-mix(in srgb,var(--paper) 90%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-family:var(--head)}
+.bar__name{color:var(--ink);font-weight:700;text-decoration:none}
+.bar__right{display:flex;align-items:center;gap:clamp(.8rem,2.5vw,1.6rem)}
+.bar nav{display:flex;gap:clamp(.8rem,2.5vw,1.6rem)}
+.bar nav a{color:var(--ink-soft);text-decoration:none;font-size:.95rem;font-weight:500}
+.bar nav a:hover{color:var(--ink);text-decoration:underline}
+.theme{font:500 .85rem var(--head);background:transparent;color:var(--ink-soft);border:1px solid var(--line);border-radius:6px;padding:.4rem .7rem;cursor:pointer}
+.theme:hover{color:var(--ink);border-color:var(--ink)}
+
+main{padding:0 clamp(1rem,4vw,3rem);max-width:1280px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding:clamp(2.5rem,7vw,6rem) 0}
+.hero__role{font-family:var(--head);font-weight:500;color:var(--contour);margin:0 0 1rem;font-size:1.05rem}
+h1{font-family:var(--head);font-weight:700;margin:0 0 1.25rem;font-size:clamp(2.8rem,7.5vw,5.6rem);line-height:.98;letter-spacing:-.035em}
+.hero__tagline{font-size:1.35rem;line-height:1.5;color:var(--ink-soft);max-width:30ch;margin:0 0 2rem}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{font:600 .98rem/1 var(--head);padding:.95rem 1.3rem;border-radius:6px;cursor:pointer;border:1.5px solid var(--ink);
+  background:transparent;color:var(--ink);text-decoration:none;display:inline-block;transition:background .15s,color .15s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn--solid{background:var(--ink);color:var(--paper)}
+.btn--solid:hover{background:var(--contour);border-color:var(--contour);color:var(--paper)}
+.btn--quiet{border-color:var(--line);color:var(--ink-soft)}
+
+/* the interactive piece */
+.explore{background:var(--sheet);border:1.5px solid var(--ink);border-radius:4px;box-shadow:8px 8px 0 var(--water)}
+.explore__head{padding:1rem 1.25rem;border-bottom:1.5px solid var(--ink);font-family:var(--head)}
+.explore__head h2{font-size:1.2rem;margin:0}
+.explore__head p{margin:.15rem 0 0;font-size:.9rem;color:var(--ink-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:1.25rem}
+.chip{font:500 .95rem var(--head);padding:.55rem .95rem;border-radius:999px;border:1.5px solid var(--line);
+  background:transparent;color:var(--ink);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.result{padding:0 1.25rem 1.4rem;min-height:11.5rem}
+.result__lead{margin:0 0 .9rem;color:var(--ink-soft);font-size:1rem;line-height:1.5}
+.result ul{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.result li{border-left:3px solid var(--buoy);padding:.1rem 0 .1rem .9rem}
+.result li strong{font-family:var(--head);display:block}
+.result li span{font-size:.98rem;color:var(--ink-soft);line-height:1.45;display:block}
+.result li a{font-family:var(--head);font-size:.9rem}
+
+.block{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);gap:clamp(1.5rem,5vw,4rem);padding:clamp(2.5rem,6vw,4.5rem) 0;border-top:1px solid var(--line)}
+h2.sec{font-family:var(--head);font-size:1.5rem;margin:0;letter-spacing:-.01em}
+.prose{max-width:62ch}
+.prose p{margin:0 0 1.1em}
+.work,.path{list-style:none;margin:0;padding:0}
+.work li{border-bottom:1px solid var(--line)}
+.work li:first-child{border-top:1px solid var(--line)}
+.work a{display:grid;grid-template-columns:4rem minmax(0,1fr) auto;gap:1.25rem;align-items:baseline;padding:1.5rem .5rem;color:inherit;text-decoration:none;transition:background .15s,opacity .2s}
+.work a:hover{background:var(--sheet)}
+.work a:hover h3{text-decoration:underline;text-decoration-color:var(--buoy);text-decoration-thickness:2px;text-underline-offset:.25em}
+.work li.dim{opacity:.35}
+.work__year{font-family:var(--head);color:var(--ink-soft);font-size:.95rem}
+.work h3{font-family:var(--head);font-size:1.45rem;margin:0 0 .25rem;letter-spacing:-.01em}
+.work p{margin:0;color:var(--ink-soft);max-width:52ch}
+.work__tags{font-family:var(--head);font-size:.85rem;color:var(--contour);text-align:right}
+.skills{margin:2rem 0 0;display:grid;gap:1rem}
+.skills div{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.skills dt{font-family:var(--head);font-weight:700}
+.skills dd{margin:0;color:var(--ink-soft)}
+.path{border-left:2px solid var(--ink);margin-left:.35rem}
+.path li{position:relative;padding:0 0 2rem 1.75rem}
+.path li:last-child{padding-bottom:0}
+.path li::before{content:"";position:absolute;left:-.5rem;top:.55rem;width:.85rem;height:.85rem;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.path li:first-child::before{background:var(--buoy);border-color:var(--buoy)}
+.path__period{font-family:var(--head);font-size:.92rem;color:var(--ink-soft);margin:0}
+.path h3{font-family:var(--head);font-size:1.25rem;margin:.1rem 0 0}
+.path p:last-child{margin:.25rem 0 0;color:var(--ink-soft);max-width:55ch}
+.mail{font-family:var(--head);font-weight:700;font-size:clamp(1.4rem,4vw,2.2rem);margin:1rem 0 1.25rem;overflow-wrap:anywhere}
+.links{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-family:var(--head)}
+.foot{max-width:1280px;margin:0 auto;padding:2rem clamp(1rem,4vw,3rem) 3rem;border-top:1px solid var(--line);font-size:.92rem;color:var(--ink-soft)}
+.foot p{margin:0}
+.noscript{padding:1rem;background:var(--sheet);border:1px solid var(--buoy)}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .block{grid-template-columns:1fr;gap:1.25rem}
+}
+@media(max-width:560px){
+  .bar nav a:nth-child(3){display:none}
+  .work a{grid-template-columns:1fr;gap:.35rem}
+  .work__tags{text-align:left}
+  .skills div{grid-template-columns:1fr;gap:.25rem}
+  .explore{box-shadow:5px 5px 0 var(--water)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+  :root,:root[data-theme="dark"]{--paper:#fff;--sheet:#fff;--ink:#000;--ink-soft:#333;--line:#999;--contour:#000}
+  @page{margin:16mm}
+  body{font-size:11pt}
+  .bar,.actions,.explore,.skip,.noscript{display:none!important}
+  .hero{display:block;padding:0 0 1rem}
+  h1{font-size:30pt}
+  .block{padding:1rem 0;break-inside:avoid}
+  .work a{padding:.6rem 0}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="bar">
+  <a class="bar__name" href="#top">Kaviya Natarajan</a>
+  <div class="bar__right">
+    <nav aria-label="Primary">
+      <a href="#work">Projects</a>
+      <a href="#about">About</a>
+      <a href="#path">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" id="theme" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-name">
+    <div>
+      <p class="hero__role" id="role"></p>
+      <h1 id="hero-name"></h1>
+      <p class="hero__tagline" id="tagline"></p>
+      <div class="actions">
+        <a class="btn btn--solid" href="#work">See my projects</a>
+        <button class="btn" type="button" id="dl-vcard">Download contact card</button>
+        <button class="btn btn--quiet" type="button" id="dl-pdf">Download resume (PDF)</button>
+      </div>
+    </div>
+
+    <aside class="explore" aria-labelledby="explore-h">
+      <div class="explore__head">
+        <h2 id="explore-h">Explore my skills</h2>
+        <p>Pick one to see where I've used it.</p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Skills"></div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </aside>
+  </section>
+
+  <noscript><p class="noscript">This portfolio needs JavaScript to show its content.</p></noscript>
+
+  <section class="block" id="work" aria-labelledby="h-work">
+    <h2 class="sec" id="h-work">Projects</h2>
+    <ol class="work" id="work-list"></ol>
+  </section>
+
+  <section class="block" id="about" aria-labelledby="h-about">
+    <h2 class="sec" id="h-about">About</h2>
+    <div>
+      <div class="prose" id="about-text"></div>
+      <dl class="skills" id="skills"></dl>
+    </div>
+  </section>
+
+  <section class="block" id="path" aria-labelledby="h-path">
+    <h2 class="sec" id="h-path">Education</h2>
+    <ol class="path" id="path-list"></ol>
+  </section>
+
+  <section class="block" id="contact" aria-labelledby="h-contact">
+    <h2 class="sec" id="h-contact">Contact</h2>
+    <div>
+      <p class="prose" id="contact-text"></p>
+      <p class="mail"><a id="mail" href="#"></a></p>
+      <ul class="links" id="links"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><p>© <span id="year"></span> Kaviya Natarajan</p></footer>
+
+<script>
+/* ==========================================================
+   EDIT THIS PART ONLY. Search for "TODO" for details to fill in.
+   ========================================================== */
+var PORTFOLIO = {
+  name: "Kaviya Natarajan",
+  role: "MSc Computer Science student",
+  tagline: "I build web systems and security projects, from attendance tracking to biometric access control.",
+  email: "kaviyadurka16@gmail.com",
+  phone: "",                          // optional
+
+  about: [
+    "I'm Kaviya, a computer science student from Tamil Nadu. I finished my BSc in Computer Science at Dr. Puratchithalaivar MGR Government Arts and Science College and I'm now doing my MSc in Computer Science at Government Arts College, Kumbakonam.",
+    "I like projects that solve a real problem. My undergraduate project was an online attendance system, and my postgraduate project uses vein identification to stop unauthorized access to online services."
+  ],
+
+  skills: {
+    "Languages": ["Python", "PHP", "SQL", "HTML & CSS"],
+    "Databases": ["MySQL"],
+    "Tools": ["Git & GitHub", "VS Code", "XAMPP"],
+    "Focus areas": ["Web development", "Biometric security", "Database design"]
+  },
+
+  // Skills listed in "tags" appear in the Explore panel
+  projects: [
+    {
+      title: "Vein identification for secure online access",
+      year: "MSc",
+      description: "A Python system that uses vein patterns to detect unauthorized access to online services.",
+      tags: ["Python", "Biometrics", "Security"],
+      url: "https://github.com/"        // TODO: link to this project's repository
+    },
+    {
+      title: "Online attendance system",
+      year: "BSc",
+      description: "A web app built with PHP and MySQL that records and manages student attendance online.",
+      tags: ["PHP", "MySQL", "SQL", "HTML & CSS"],
+      url: "https://github.com/"        // TODO: link to this project's repository
+    }
+  ],
+
+  // Skills with no project yet, with a note shown in the Explore panel
+  otherSkills: { "Git & GitHub": "I use it to version and share my work." },
+
+  education: [
+    { period: "Pursuing", title: "MSc Computer Science", org: "Government Arts College, Kumbakonam", note: "Project: vein identification to detect unauthorized access in online services." },
+    { period: "Completed", title: "BSc Computer Science", org: "Dr. Puratchithalaivar MGR Government Arts and Science College", note: "Project: online attendance system using PHP and MySQL." }
+  ],
+
+  contactText: "I'm looking for internships and entry-level roles in software development. Email me or message me on LinkedIn.",
+  links: [
+    { label: "GitHub", url: "https://github.com/" },   // TODO: your GitHub profile link
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/kaviya-natarajan-28b802457" }
+  ]
+};
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var C = PORTFOLIO;
+  var $ = function (s) { return document.querySelector(s); };
+  function el(tag, attrs) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "text") n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      var kid = arguments[i];
+      if (kid) n.appendChild(typeof kid === "string" ? document.createTextNode(kid) : kid);
+    }
+    return n;
+  }
+
+  /* content */
+  $("#hero-name").textContent = C.name;
+  $("#role").textContent = C.role;
+  $("#tagline").textContent = C.tagline;
+  $("#year").textContent = new Date().getFullYear();
+  $("#contact-text").textContent = C.contactText;
+  var mail = $("#mail"); mail.href = "mailto:" + C.email; mail.textContent = C.email;
+  C.about.forEach(function (t) { $("#about-text").appendChild(el("p", { text: t })); });
+  Object.keys(C.skills).forEach(function (g) {
+    $("#skills").appendChild(el("div", {}, el("dt", { text: g }), el("dd", { text: C.skills[g].join(", ") })));
+  });
+  C.education.forEach(function (e) {
+    $("#path-list").appendChild(el("li", {},
+      el("p", { "class": "path__period", text: e.period }),
+      el("h3", { text: e.title + ", " + e.org }),
+      el("p", { text: e.note })));
+  });
+  C.links.forEach(function (l) {
+    $("#links").appendChild(el("li", {}, el("a", { href: l.url, target: "_blank", rel: "noopener", text: l.label })));
+  });
+  var workItems = [];
+  C.projects.forEach(function (p) {
+    var li = el("li", {},
+      el("a", { href: p.url, target: "_blank", rel: "noopener" },
+        el("span", { "class": "work__year", text: p.year }),
+        el("div", {}, el("h3", { text: p.title }), el("p", { text: p.description })),
+        el("span", { "class": "work__tags", text: p.tags.join(", ") })));
+    $("#work-list").appendChild(li);
+    workItems.push(li);
+  });
+
+  /* interactive skill explorer */
+  var skillNames = [];
+  C.projects.forEach(function (p) { p.tags.forEach(function (t) { if (skillNames.indexOf(t) < 0) skillNames.push(t); }); });
+  Object.keys(C.otherSkills).forEach(function (t) { if (skillNames.indexOf(t) < 0) skillNames.push(t); });
+
+  var result = $("#result"), chipsEl = $("#chips"), active = null;
+
+  function showEmpty() {
+    result.textContent = "";
+    result.appendChild(el("p", { "class": "result__lead", text: "Nothing selected yet. Choose a skill above and the matching projects will appear here and be highlighted below." }));
+    workItems.forEach(function (li) { li.classList.remove("dim"); });
+  }
+
+  function select(skill) {
+    active = skill;
+    Array.prototype.forEach.call(chipsEl.children, function (b) {
+      b.setAttribute("aria-pressed", String(b.textContent === skill));
+    });
+    var hits = C.projects.filter(function (p) { return p.tags.indexOf(skill) >= 0; });
+    result.textContent = "";
+    if (hits.length) {
+      result.appendChild(el("p", { "class": "result__lead", text: skill + " is part of " + (hits.length === 1 ? "this project:" : "these projects:") }));
+      var ul = el("ul");
+      hits.forEach(function (p) {
+        ul.appendChild(el("li", {}, el("strong", { text: p.title }), el("span", { text: p.description }),
+          el("a", { href: "#work", text: "See it in Projects" })));
+      });
+      result.appendChild(ul);
+    } else {
+      result.appendChild(el("p", { "class": "result__lead", text: C.otherSkills[skill] || "Part of my toolkit." }));
+    }
+    workItems.forEach(function (li, i) {
+      li.classList.toggle("dim", C.projects[i].tags.indexOf(skill) < 0);
+    });
+  }
+
+  skillNames.forEach(function (s) {
+    var b = el("button", { "class": "chip", type: "button", "aria-pressed": "false", text: s });
+    b.addEventListener("click", function () { if (active === s) { active = null; b.setAttribute("aria-pressed", "false"); showEmpty(); } else select(s); });
+    chipsEl.appendChild(b);
+  });
+  showEmpty();
+
+  /* theme toggle */
+  var root = document.documentElement, tbtn = $("#theme");
+  function setTheme(t) {
+    if (t === "dark") root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+    tbtn.setAttribute("aria-pressed", String(t === "dark"));
+    tbtn.textContent = t === "dark" ? "Light mode" : "Dark mode";
+  }
+  if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) setTheme("dark");
+  tbtn.addEventListener("click", function () { setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"); });
+
+  /* downloads */
+  function esc(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
+  $("#dl-vcard").addEventListener("click", function () {
+    var parts = C.name.trim().split(/\s+/), last = parts.length > 1 ? parts.pop() : "", first = parts.join(" ");
+    var lines = ["BEGIN:VCARD", "VERSION:3.0", "N:" + esc(last) + ";" + esc(first) + ";;;", "FN:" + esc(C.name),
+      "TITLE:" + esc(C.role), "EMAIL;TYPE=INTERNET:" + C.email];
+    if (C.phone) lines.push("TEL;TYPE=CELL:" + C.phone);
+    C.links.forEach(function (l) { lines.push("URL:" + l.url); });
+    lines.push("NOTE:" + esc(C.tagline), "END:VCARD");
+    var url = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/vcard;charset=utf-8" }));
+    var a = el("a", { href: url, download: "kaviya-natarajan.vcf" });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+  $("#dl-pdf").addEventListener("click", function () { window.print(); });
+})();
+</script>
+</body>
+</html>
